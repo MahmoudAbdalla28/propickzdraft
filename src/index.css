@@ -1,0 +1,435 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  font-family: 'DM Sans', system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+
+  color-scheme: light dark;
+  color: rgba(220, 200, 255, 0.95);
+  background-color: #0a0a0a;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+@layer base {
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: 'Space Grotesk', sans-serif;
+  }
+
+  .font-code {
+    font-family: 'M PLUS Code Latin', monospace;
+  }
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background-color: #0a0a0a;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400' viewBox='0 0 800 800'%3E%3Cg fill='none' stroke='%23151515' stroke-width='1'%3E%3Cpath d='M769 229L1037 260.9M927 880L731 737 520 660 309 538 40 599 295 764 126.5 879.5 40 599-197 493 102 382-31 229 126.5 79.5-69-63'/%3E%3Cpath d='M-31 229L237 261 390 382 603 493 308.5 537.5 101.5 381.5M370 905L295 764'/%3E%3Cpath d='M520 660L578 842 731 737 840 599 603 493 520 660 295 764 309 538 390 382 539 269 769 229 577.5 41.5 370 105 295 -36 126.5 79.5 237 261 102 382 40 599 -69 737 127 880'/%3E%3Cpath d='M520-140L578.5 42.5 731-63M603 493L539 269 237 261 370 105M902 382L539 269M390 382L102 382'/%3E%3Cpath d='M-222 42L126.5 79.5 370 105 539 269 577.5 41.5 927 80 769 229 902 382 603 493 731 737M295-36L577.5 41.5M578 842L295 764M40-201L127 80M102 382L-261 269'/%3E%3C/g%3E%3Cg fill='%23101010'%3E%3Ccircle cx='769' cy='229' r='5'/%3E%3Ccircle cx='539' cy='269' r='5'/%3E%3Ccircle cx='603' cy='493' r='5'/%3E%3Ccircle cx='731' cy='737' r='5'/%3E%3Ccircle cx='520' cy='660' r='5'/%3E%3Ccircle cx='309' cy='538' r='5'/%3E%3Ccircle cx='295' cy='764' r='5'/%3E%3Ccircle cx='40' cy='599' r='5'/%3E%3Ccircle cx='102' cy='382' r='5'/%3E%3Ccircle cx='127' cy='80' r='5'/%3E%3Ccircle cx='370' cy='105' r='5'/%3E%3Ccircle cx='578' cy='42' r='5'/%3E%3Ccircle cx='237' cy='261' r='5'/%3E%3Ccircle cx='390' cy='382' r='5'/%3E%3C/g%3E%3C/svg%3E");
+  background-attachment: fixed;
+  background-size: 400px 400px;
+}
+
+@layer utilities {
+  .perspective-1000 {
+    perspective: 1000px;
+  }
+
+  /* --- ANIMATIONS --- */
+  .animate-text-shimmer {
+    will-change: background-position;
+    background: linear-gradient(to right,
+        #9333ea 20%,
+        #a855f7 30%,
+        #f3e8ff 70%,
+        #9333ea 80%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-size: 500% auto;
+    animation: textShimmer 3s ease-in-out infinite alternate;
+  }
+
+  .animate-text-vibrant {
+    will-change: background-position;
+    background: linear-gradient(to right,
+        #a855f7 0%,
+        #ec4899 25%,
+        #eab308 50%,
+        #06b6d4 75%,
+        #a855f7 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-size: 200% auto;
+    animation: textShimmer 5s linear infinite;
+  }
+
+  .border-gradient-vibrant {
+    border: 1px solid transparent;
+    background: linear-gradient(#09090b, #09090b) padding-box,
+      linear-gradient(to right, #9333ea, #ec4899, #eab308, #06b6d4) border-box;
+  }
+
+  .animate-float-slow {
+    will-change: transform;
+    animation: floatSlow 6s ease-in-out infinite;
+  }
+
+  .animate-marquee {
+    will-change: transform;
+    animation: marquee 25s linear infinite;
+  }
+
+  .animate-marquee-slow {
+    will-change: transform;
+    animation: marquee 60s linear infinite;
+  }
+
+  @keyframes marquee {
+    0% {
+      transform: translateX(0);
+    }
+
+    100% {
+      transform: translateX(-50%);
+    }
+  }
+
+  .animate-glow-pulse {
+    animation: glowPulse 4s ease-in-out infinite;
+  }
+
+  .animate-border-beam {
+    animation: borderBeam 4s linear infinite;
+  }
+
+  .glass-card {
+    will-change: transform, opacity;
+    @apply bg-gray-900/60 backdrop-blur-md border border-white/10 shadow-xl;
+  }
+
+  .glass-card-hover {
+    @apply transition-all duration-300 hover:bg-gray-900/60 hover:border-purple-500/30 hover:shadow-purple-900/20 hover:-translate-y-1;
+  }
+
+  .shake-text {
+    display: inline-block;
+    animation: shake 3s infinite;
+  }
+
+  .animate-glow-vertical {
+    display: inline-block;
+    animation: glowVertical 2s ease-in-out infinite;
+  }
+
+  .animate-glow-vertical-red {
+    display: inline-block;
+    animation: glowVerticalRed 2s ease-in-out infinite;
+  }
+
+  .animate-glitch-text {
+    display: inline-block;
+    position: relative;
+    animation: glitchText 2s infinite;
+  }
+
+  .mask-linear-fade {
+    mask-image: linear-gradient(to bottom, black 60%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to bottom, black 60%, transparent 100%);
+  }
+
+  .animate-ambient-glow {
+    animation: ambientGlow 3s ease-in-out infinite;
+  }
+
+  @keyframes ambientGlow {
+
+    0%,
+    100% {
+      text-shadow: 0 0 10px rgba(168, 85, 247, 0.3), 0 0 20px rgba(168, 85, 247, 0.1);
+    }
+
+    50% {
+      text-shadow: 0 0 20px rgba(168, 85, 247, 0.6), 0 0 40px rgba(168, 85, 247, 0.3), 0 0 60px rgba(139, 92, 246, 0.2);
+    }
+  }
+
+  /* --- KEYFRAMES --- */
+  @keyframes textShimmer {
+    0% {
+      background-position: 0% 50%;
+    }
+
+    100% {
+      background-position: 100% 50%;
+    }
+  }
+
+  @keyframes dropIn {
+    0% {
+      opacity: 0;
+      transform: translateY(-30px);
+    }
+
+    100% {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes floatSlow {
+
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+
+    50% {
+      transform: translateY(-15px);
+    }
+  }
+
+  @keyframes glowPulse {
+
+    0%,
+    100% {
+      opacity: 0.3;
+      transform: scale(1);
+    }
+
+    50% {
+      opacity: 0.6;
+      transform: scale(1.05);
+    }
+  }
+
+  @keyframes borderBeam {
+    0% {
+      border-color: rgba(147, 51, 234, 0.1);
+      box-shadow: 0 0 0 rgba(147, 51, 234, 0);
+    }
+
+    50% {
+      border-color: rgba(147, 51, 234, 0.5);
+      box-shadow: 0 0 15px rgba(147, 51, 234, 0.2);
+    }
+
+    100% {
+      border-color: rgba(147, 51, 234, 0.1);
+      box-shadow: 0 0 0 rgba(147, 51, 234, 0);
+    }
+  }
+
+  @keyframes shake {
+
+    0%,
+    100% {
+      transform: translateX(0);
+    }
+
+    80% {
+      transform: translateX(0);
+    }
+
+    82% {
+      transform: translateX(-2px) rotate(-1deg);
+    }
+
+    84% {
+      transform: translateX(2px) rotate(1deg);
+    }
+
+    86% {
+      transform: translateX(-2px) rotate(-1deg);
+    }
+
+    88% {
+      transform: translateX(2px) rotate(1deg);
+    }
+
+    90% {
+      transform: translateX(-2px) rotate(-1deg);
+    }
+
+    92% {
+      transform: translateX(0);
+    }
+  }
+
+  @keyframes glowVertical {
+
+    0%,
+    100% {
+      filter: drop-shadow(0 0 5px rgba(34, 197, 94, 0.4));
+      transform: translateY(0);
+    }
+
+    50% {
+      filter: drop-shadow(0 0 25px rgba(34, 197, 94, 0.9));
+      transform: translateY(-3px);
+    }
+  }
+
+  @keyframes glowVerticalRed {
+
+    0%,
+    100% {
+      filter: drop-shadow(0 0 5px rgba(239, 68, 68, 0.4));
+      transform: translateY(0);
+    }
+
+    50% {
+      filter: drop-shadow(0 0 25px rgba(239, 68, 68, 0.9));
+      transform: translateY(-3px);
+    }
+  }
+
+  @keyframes glitchText {
+
+    0%,
+    75% {
+      transform: translate(0);
+      text-shadow: none;
+      opacity: 1;
+    }
+
+    76% {
+      transform: translate(-2px, 2px);
+      text-shadow: 2px 0 #ff0000, -2px 0 #0000ff;
+    }
+
+    78% {
+      transform: translate(2px, -2px);
+      text-shadow: -2px 0 #ff0000, 2px 0 #0000ff;
+    }
+
+    80% {
+      transform: translate(-1px, 1px);
+      text-shadow: 1px 0 #ff0000, -1px 0 #0000ff;
+    }
+
+    82% {
+      transform: translate(1px, -1px);
+      text-shadow: -1px 0 #ff0000, 1px 0 #0000ff;
+    }
+
+    84% {
+      transform: translate(0);
+      text-shadow: none;
+    }
+
+    /* Extended burst */
+    86% {
+      transform: translate(-2px, -1px);
+      text-shadow: 2px 0 #ff0000, -2px 0 #0000ff;
+    }
+
+    90% {
+      transform: translate(2px, 1px);
+      text-shadow: -2px 0 #ff0000, 2px 0 #0000ff;
+    }
+
+    95% {
+      transform: translate(-1px, -1px);
+      text-shadow: 1px 0 #ff0000, -1px 0 #0000ff;
+    }
+
+    100% {
+      transform: translate(0);
+      text-shadow: none;
+    }
+  }
+
+  /* --- BACKGROUND TEXTURES --- */
+  /* Matt Black - Pure dark background */
+  .bg-matt-black {
+    background-color: #0a0a0a;
+  }
+
+  /* Textured Matt Black - Subtle noise texture for depth */
+  .bg-textured-black {
+    background-color: #0f0f0f;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.05'/%3E%3C/svg%3E");
+    background-blend-mode: overlay;
+  }
+
+  /* Alternative textured background with grain pattern */
+  .bg-grain-black {
+    background-color: #0a0a0a;
+    background-image:
+      repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(255, 255, 255, .03) 2px, rgba(255, 255, 255, .03) 4px),
+      repeating-linear-gradient(90deg, transparent, transparent 2px, rgba(255, 255, 255, .03) 2px, rgba(255, 255, 255, .03) 4px);
+  }
+
+  /* Hide scrollbar for horizontal carousels */
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Browser scrollbar - using default */
+
+/* --- TEXT SELECTION --- */
+::selection {
+  background: rgba(147, 51, 234, 0.3);
+  color: #fff;
+}
+
+/* ============================================ */
+/* === MOBILE - MATCHING DESKTOP APPEARANCE === */
+/* ============================================ */
+
+@media (max-width: 768px) {
+
+  /* Simplified body background for slight performance improvement */
+  body {
+    background-attachment: scroll !important;
+  }
+
+  /* Hide scrollbar branding */
+  body::after {
+    display: none !important;
+  }
+
+  /* Hide scrollbar for horizontal carousels */
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Reduce motion for users who prefer it */
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
